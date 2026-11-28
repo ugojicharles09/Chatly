@@ -1,0 +1,6 @@
+{
+  "name": "Chatly - Real-Time Messaging Platform",
+  "description": "A modern, responsive real-time messaging platform inspired by WhatsApp with one-to-one chats, groups, voice notes, media sharing, statuses, and live presence.",
+  "requestFramePermissions": ["camera", "microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

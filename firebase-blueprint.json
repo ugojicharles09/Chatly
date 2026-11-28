@@ -1,0 +1,141 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "User profile with presence, bio, and settings",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128 },
+        "email": { "type": "string", "maxLength": 256 },
+        "displayName": { "type": "string", "maxLength": 100 },
+        "username": { "type": "string", "maxLength": 50, "pattern": "^[a-zA-Z0-9_]{3,30}$" },
+        "photoURL": { "type": "string", "maxLength": 2000 },
+        "about": { "type": "string", "maxLength": 250 },
+        "phoneNumber": { "type": "string", "maxLength": 30 },
+        "isOnline": { "type": "boolean" },
+        "lastSeen": { "type": "string", "maxLength": 50 },
+        "blockedUsers": { "type": "array", "description": "List of blocked user UIDs" },
+        "createdAt": { "type": "string", "maxLength": 50 },
+        "updatedAt": { "type": "string", "maxLength": 50 }
+      },
+      "required": ["uid", "displayName", "username"]
+    },
+    "Chat": {
+      "title": "Chat",
+      "description": "A 1-on-1 direct conversation or group conversation",
+      "type": "object",
+      "properties": {
+        "chatId": { "type": "string", "maxLength": 128 },
+        "isGroup": { "type": "boolean" },
+        "participants": { "type": "array", "description": "Array of participant UIDs (max 100)" },
+        "participantDetails": { "type": "object", "description": "Map of participant details keyed by UID" },
+        "groupName": { "type": "string", "maxLength": 100 },
+        "groupDescription": { "type": "string", "maxLength": 500 },
+        "groupImage": { "type": "string", "maxLength": 2000 },
+        "adminIds": { "type": "array", "description": "Array of admin UIDs for groups" },
+        "createdBy": { "type": "string", "maxLength": 128 },
+        "lastMessage": { "type": "object", "description": "Last message snippet, timestamp, sender" },
+        "unreadCounts": { "type": "object", "description": "Map of unread count per user UID" },
+        "typing": { "type": "object", "description": "Map of typing states keyed by UID" },
+        "pinnedBy": { "type": "array", "description": "UIDs of users who pinned this chat" },
+        "archivedBy": { "type": "array", "description": "UIDs of users who archived this chat" },
+        "mutedBy": { "type": "array", "description": "UIDs of users who muted this chat" },
+        "createdAt": { "type": "string", "maxLength": 50 },
+        "updatedAt": { "type": "string", "maxLength": 50 }
+      },
+      "required": ["chatId", "participants", "isGroup", "createdBy"]
+    },
+    "Message": {
+      "title": "Message",
+      "description": "A message within a chat conversation",
+      "type": "object",
+      "properties": {
+        "messageId": { "type": "string", "maxLength": 128 },
+        "chatId": { "type": "string", "maxLength": 128 },
+        "senderId": { "type": "string", "maxLength": 128 },
+        "senderName": { "type": "string", "maxLength": 100 },
+        "senderPhoto": { "type": "string", "maxLength": 2000 },
+        "text": { "type": "string", "maxLength": 10000 },
+        "type": { "type": "string", "enum": ["text", "image", "video", "audio", "document"] },
+        "mediaUrl": { "type": "string", "maxLength": 500000 },
+        "mediaName": { "type": "string", "maxLength": 255 },
+        "mediaSize": { "type": "number" },
+        "audioDuration": { "type": "number" },
+        "status": { "type": "string", "enum": ["sending", "sent", "delivered", "read"] },
+        "readBy": { "type": "array", "description": "UIDs of users who read the message" },
+        "replyTo": { "type": "object", "description": "Referenced message preview when replying" },
+        "reactions": { "type": "object", "description": "Reactions map keyed by user UID" },
+        "isEdited": { "type": "boolean" },
+        "isDeleted": { "type": "boolean" },
+        "createdAt": { "type": "string", "maxLength": 50 },
+        "updatedAt": { "type": "string", "maxLength": 50 }
+      },
+      "required": ["messageId", "chatId", "senderId", "type"]
+    },
+    "Status": {
+      "title": "Status",
+      "description": "A 24-hour disappearing story or status update",
+      "type": "object",
+      "properties": {
+        "statusId": { "type": "string", "maxLength": 128 },
+        "userId": { "type": "string", "maxLength": 128 },
+        "userName": { "type": "string", "maxLength": 100 },
+        "userPhoto": { "type": "string", "maxLength": 2000 },
+        "type": { "type": "string", "enum": ["text", "image", "video"] },
+        "content": { "type": "string", "maxLength": 500000 },
+        "caption": { "type": "string", "maxLength": 500 },
+        "backgroundColor": { "type": "string", "maxLength": 30 },
+        "viewers": { "type": "array", "description": "List of user UIDs who viewed this status" },
+        "createdAt": { "type": "string", "maxLength": 50 },
+        "expiresAt": { "type": "string", "maxLength": 50 }
+      },
+      "required": ["statusId", "userId", "type"]
+    },
+    "Call": {
+      "title": "Call",
+      "description": "WebRTC audio/video call session signaling document",
+      "type": "object",
+      "properties": {
+        "callId": { "type": "string", "maxLength": 128 },
+        "callerId": { "type": "string", "maxLength": 128 },
+        "callerName": { "type": "string", "maxLength": 100 },
+        "callerPhoto": { "type": "string", "maxLength": 2000 },
+        "receiverId": { "type": "string", "maxLength": 128 },
+        "receiverName": { "type": "string", "maxLength": 100 },
+        "receiverPhoto": { "type": "string", "maxLength": 2000 },
+        "callType": { "type": "string", "enum": ["voice", "video"] },
+        "status": { "type": "string", "enum": ["calling", "ongoing", "ended", "rejected", "missed"] },
+        "offer": { "type": "string", "maxLength": 50000 },
+        "answer": { "type": "string", "maxLength": 50000 },
+        "callerCandidates": { "type": "array" },
+        "receiverCandidates": { "type": "array" },
+        "startedAt": { "type": "string", "maxLength": 50 },
+        "endedAt": { "type": "string", "maxLength": 50 },
+        "createdAt": { "type": "string", "maxLength": 50 }
+      },
+      "required": ["callId", "callerId", "receiverId", "callType", "status"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "User",
+      "description": "Registered user profile and settings"
+    },
+    "/chats/{chatId}": {
+      "schema": "Chat",
+      "description": "Direct and group chats metadata and participant state"
+    },
+    "/chats/{chatId}/messages/{messageId}": {
+      "schema": "Message",
+      "description": "Individual messages in a specific chat"
+    },
+    "/statuses/{statusId}": {
+      "schema": "Status",
+      "description": "24h status stories shared across contacts"
+    },
+    "/calls/{callId}": {
+      "schema": "Call",
+      "description": "WebRTC signaling document for 1-on-1 audio/video calls"
+    }
+  }
+}
